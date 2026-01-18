@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>文明反击生成器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        textarea, select, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 6px;
+            min-height: 60px;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>文明反击生成器</h1>
+
+    <label>对方说了什么？</label>
+    <textarea id="inputText" rows="4" placeholder="例如：你这水平也敢出来说话？"></textarea>
+
+    <label>选择风格：</label>
+    <select id="style">
+        <option value="温和">温和礼貌</option>
+        <option value="高级">高级讽刺</option>
+        <option value="商务">商务反击</option>
+    </select>
+
+    <button onclick="generateReply()">生成文明反击</button>
+
+    <div class="result" id="result">
+        生成结果会显示在这里
+    </div>
+</div>
+
+<script>
+    function generateReply() {
+        const text = document.getElementById("inputText").value.trim();
+        const style = document.getElementById("style").value;
+
+        if (!text) {
+            alert("请先输入内容");
+            return;
+        }
+
+        // 假数据示例，后期可接 AI API
+        const fakeReplies = {
+            "温和": "你的观点我已经理解了，但我可能不太认同。",
+            "高级": "你的自信令人印象深刻，只是论据略显单薄。",
+            "商务": "我们在这个问题上的看法存在分歧，后续可以再讨论。"
+        };
+
+        document.getElementById("result").innerText = fakeReplies[style];
+    }
+</script>
+
+</body>
+</html>
